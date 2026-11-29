@@ -60,52 +60,54 @@
   // =============================================================
   const Preloader = {
     progress: 0,
-    timer: null,
+    frameRequest: null,
+    gazeTimer: null,
     completed: false,
     isSplitting: false,
     stage: null,
     frameLit: null,
     pupil: null,
-    gazeKeyframes: [
-      { progress: 0, x: 4, y: 0 },
-      { progress: 18, x: 4, y: 0 },
-      { progress: 22, x: 0, y: -4 },
-      { progress: 38, x: 0, y: -4 },
-      { progress: 42, x: -4, y: 0 },
-      { progress: 58, x: -4, y: 0 },
-      { progress: 62, x: 0, y: 4 },
-      { progress: 99, x: 0, y: 4 },
-      { progress: 100, x: 0, y: 0 }
-    ],
+    wholeCenter: null,
+    lastFrameAt: null,
     razorLine: null,
     curtainTop: null,
     curtainBottom: null,
+    curtainTopFragment: null,
+    curtainBottomFragment: null,
 
     init() {
       if (!DOM.preloader) return;
       this.stage = $('#paviconStage');
       this.frameLit = $('#paviconFrameLit');
       this.pupil = $('#paviconPupil');
+      this.wholeCenter = $('.preloader-center-whole');
       this.razorLine = $('#horizonRazorLine');
       this.curtainTop = $('#curtainTop');
       this.curtainBottom = $('#curtainBottom');
+      this.curtainTopFragment = $('#curtainTopFragment');
+      this.curtainBottomFragment = $('#curtainBottomFragment');
 
       this.alignSplitLine();
       window.addEventListener('resize', () => this.alignSplitLine());
+      this.startGaze();
 
-      window.addEventListener('load', () => {
-        setTimeout(() => { this.completed = true; }, 450);
+      const domReady = document.readyState === 'loading'
+        ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }))
+        : Promise.resolve();
+      domReady.then(() => {
+        const finish = () => { this.completed = true; };
+        const timeout = setTimeout(finish, 2200);
+        const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+        Promise.resolve(fontsReady).then(() => {
+          clearTimeout(timeout);
+          finish();
+        }, () => {
+          clearTimeout(timeout);
+          finish();
+        });
       });
 
-      document.addEventListener('readystatechange', () => {
-        if (document.readyState === 'complete') {
-          setTimeout(() => { this.completed = true; }, 450);
-        }
-      });
-
-      setTimeout(() => { this.completed = true; }, 8000);
-
-      this.timer = setInterval(() => this.update(), 38);
+      this.frameRequest = requestAnimationFrame(timestamp => this.update(timestamp));
     },
 
     alignSplitLine() {
@@ -122,6 +124,48 @@
         this.curtainTop.style.height = `${needleAxisY}px`;
         this.curtainBottom.style.height = `${viewportHeight - needleAxisY}px`;
       }
+      if (this.curtainTopFragment && this.curtainBottomFragment) {
+        this.curtainTopFragment.style.height = `${viewportHeight}px`;
+        this.curtainTopFragment.style.top = '0px';
+        this.curtainBottomFragment.style.height = `${viewportHeight}px`;
+        this.curtainBottomFragment.style.top = `${-needleAxisY}px`;
+      }
+    },
+
+    buildCurtainFragments() {
+      if (!this.wholeCenter || !this.curtainTopFragment || !this.curtainBottomFragment) return;
+
+      [this.curtainTopFragment, this.curtainBottomFragment].forEach(container => {
+        const fragment = this.wholeCenter.cloneNode(true);
+        fragment.classList.remove('preloader-center-whole');
+        fragment.classList.add('preloader-center-fragment');
+        fragment.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+        container.appendChild(fragment);
+      });
+    },
+
+    startGaze() {
+      if (!this.pupil) return;
+      this.pupil.classList.add('is-awake');
+      this.gazeTimer = setTimeout(() => this.moveGaze(), 140 + Math.random() * 180);
+    },
+
+    moveGaze() {
+      if (!this.pupil || this.isSplitting) return;
+
+      const angle = Math.random() * Math.PI * 2;
+      const radius = Math.sqrt(Math.random()) * 4.5;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+      const duration = 120 + Math.random() * 100;
+      this.pupil.style.transition = `transform ${duration.toFixed(0)}ms cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease`;
+      this.pupil.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(0.95)`;
+
+      this.gazeTimer = setTimeout(() => {
+        this.pupil.style.transition = 'transform 120ms cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease';
+        this.pupil.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(0.85)`;
+        this.gazeTimer = setTimeout(() => this.moveGaze(), 180 + Math.random() * 470);
+      }, duration);
     },
 
     renderSweep(val) {
@@ -132,22 +176,7 @@
         this.frameLit.style.setProperty('--sweep', val.toFixed(1) + '%');
       }
 
-      if (this.pupil) {
-        const segment = this.gazeKeyframes.findIndex((frame, index) => index > 0 && val <= frame.progress);
-        const start = this.gazeKeyframes[Math.max(segment - 1, 0)];
-        const end = this.gazeKeyframes[segment === -1 ? this.gazeKeyframes.length - 1 : segment];
-        const segmentProgress = Math.min((val - start.progress) / (end.progress - start.progress), 1);
-        const easedProgress = segmentProgress * segmentProgress * (3 - 2 * segmentProgress);
-        const x = start.x + (end.x - start.x) * easedProgress;
-        const y = start.y + (end.y - start.y) * easedProgress;
-        const scale = val >= 100 ? 1 : 0.92;
-
-        this.pupil.classList.add('is-awake');
-        this.pupil.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${scale})`;
-      }
-
       if (val >= 84) {
-        this.alignSplitLine();
         DOM.preloader?.classList.add('razor-active');
       }
     },
@@ -155,34 +184,51 @@
     triggerSplitCurtain() {
       if (this.isSplitting) return;
       this.isSplitting = true;
-      clearInterval(this.timer);
-
+      clearTimeout(this.gazeTimer);
+      cancelAnimationFrame(this.frameRequest);
+      if (this.pupil) {
+        this.pupil.style.transition = 'transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease';
+        this.pupil.style.transform = 'translate(0px, 0px) scale(1.06)';
+      }
       this.alignSplitLine();
       this.renderSweep(100);
 
       setTimeout(() => {
-        DOM.preloader?.classList.add('curtain-split');
+        DOM.preloader?.classList.add('slash-active');
         setTimeout(() => {
-          DOM.preloader?.classList.add('hidden');
-        }, 1050);
-      }, 600);
+          this.buildCurtainFragments();
+          DOM.preloader?.classList.add('severed');
+          setTimeout(() => {
+            DOM.preloader?.classList.add('rift-widen');
+            setTimeout(() => {
+              DOM.preloader?.classList.add('curtain-split');
+              setTimeout(() => DOM.preloader?.classList.add('hidden'), 600);
+            }, 720);
+          }, 250);
+        }, 350);
+      }, 180);
     },
 
-    update() {
-      if (this.progress < 82) {
-        this.progress += Math.random() * 3.8 + 1.6;
-      } else if (this.progress < 94) {
-        this.progress += Math.random() * 1.4 + 0.4;
-      } else if (this.completed && this.progress < 100) {
-        this.progress += (100 - this.progress) * 0.26;
+    update(timestamp) {
+      const elapsed = this.lastFrameAt === null ? 16 : Math.min(timestamp - this.lastFrameAt, 64);
+      this.lastFrameAt = timestamp;
+
+      if (this.completed) {
+        this.progress += (100 - this.progress) * (1 - Math.exp(-elapsed / 110));
+        if (100 - this.progress < 0.05) this.progress = 100;
+      } else {
+        this.progress += (94 - this.progress) * (1 - Math.exp(-elapsed / 1200));
       }
 
       this.progress = Math.min(100, this.progress);
       this.renderSweep(this.progress);
 
-      if (this.completed && this.progress >= 95) {
+      if (this.progress >= 100) {
         this.triggerSplitCurtain();
+        return;
       }
+
+      this.frameRequest = requestAnimationFrame(nextTimestamp => this.update(nextTimestamp));
     }
   };
 

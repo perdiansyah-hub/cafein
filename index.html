@@ -30,11 +30,15 @@
   <!-- PRELOADER — CHIAROSCURO PAVICON & SPLIT-CURTAIN            -->
   <!-- ========================================================== -->
   <div id="preloader">
-    <div class="curtain-half curtain-top" id="curtainTop"></div>
-    <div class="curtain-half curtain-bottom" id="curtainBottom"></div>
-    <div class="horizon-razor-line" id="horizonRazorLine"></div>
+    <div class="curtain-half curtain-top" id="curtainTop">
+      <div class="curtain-fragment" id="curtainTopFragment" aria-hidden="true"></div>
+    </div>
+    <div class="curtain-half curtain-bottom" id="curtainBottom">
+      <div class="curtain-fragment" id="curtainBottomFragment" aria-hidden="true"></div>
+    </div>
+    <div class="horizon-razor-line" id="horizonRazorLine" aria-hidden="true"></div>
 
-    <div class="chiaroscuro-center">
+    <div class="chiaroscuro-center preloader-center-whole">
       <div class="pavicon-stage" id="paviconStage">
         <div class="pavicon-frame-base">
           <img class="pavicon-frame-image pavicon-frame-image-dark" src="images/loading dark mode.png" alt="">
@@ -126,7 +130,7 @@
   <!-- ========================================================== -->
   <section id="hero">
     <div class="hero-video-container">
-      <video autoplay muted loop playsinline preload="metadata" class="hero-video" id="heroVideo" poster="images/hero-poster.jpg">
+      <video muted loop playsinline preload="none" class="hero-video" id="heroVideo" poster="images/hero-poster.jpg">
       <source src="images/vids.mp4" type="video/mp4">
       </video>
     </div>
