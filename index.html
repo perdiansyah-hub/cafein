@@ -27,17 +27,36 @@
 <body>
 
   <!-- ========================================================== -->
-  <!-- PRELOADER                                                  -->
+  <!-- PRELOADER — CHIAROSCURO PAVICON & SPLIT-CURTAIN            -->
   <!-- ========================================================== -->
   <div id="preloader">
-    <div class="preloader-wrap">
-      <img id="preloader-logo-dark" src="images/light.png" alt="CAFEIN" class="preloader-custom-img">
-      <img id="preloader-logo-light" src="images/dark.png" alt="CAFEIN" class="preloader-custom-img" style="display:none">
-      <div class="preloader-line">
-        <div class="preloader-fill" id="preloaderFill"></div>
+    <div class="curtain-half curtain-top" id="curtainTop"></div>
+    <div class="curtain-half curtain-bottom" id="curtainBottom"></div>
+    <div class="horizon-razor-line" id="horizonRazorLine"></div>
+
+    <div class="chiaroscuro-center">
+      <div class="pavicon-stage" id="paviconStage">
+        <div class="pavicon-frame-base">
+          <img class="pavicon-frame-image pavicon-frame-image-dark" src="images/loading dark mode.png" alt="">
+          <img class="pavicon-frame-image pavicon-frame-image-light" src="images/loading light mode.png" alt="">
+        </div>
+        <div class="pavicon-frame-lit" id="paviconFrameLit">
+          <img class="pavicon-frame-image pavicon-frame-image-dark" src="images/loading dark mode.png" alt="">
+          <img class="pavicon-frame-image pavicon-frame-image-light" src="images/loading light mode.png" alt="">
+        </div>
+        <div class="pavicon-pupil-socket" aria-hidden="true">
+          <div class="pavicon-pupil" id="paviconPupil"></div>
+        </div>
       </div>
-      <div class="preloader-count" id="preloaderCount">0</div>
-      <div class="preloader-tagline">More than just coffee.</div>
+
+      <div class="chiaroscuro-footer-info">
+        <div class="chiaroscuro-meta">
+          <span class="preloader-count" id="preloaderCount">0</span>
+          <span class="chiaroscuro-sep">/</span>
+          <span class="chiaroscuro-total">100</span>
+        </div>
+        <div class="preloader-tagline">More than just coffee.</div>
+      </div>
     </div>
   </div>
 
@@ -117,7 +136,7 @@
       <img id="hero-logo-light" src="images/logodark.png" alt="CAFEIN" class="hero-bottom-logo" style="display:none">
     </div>
 
-    <div class="hero-vignette"></div>
+
     <div class="hero-particles" id="heroParticles"></div>
 
     <div class="hero-eyebrow reveal">A room for slower thinking</div>
@@ -156,93 +175,85 @@
       </div>
     </div>
 
-    <!-- Visual Brand System -->
-    <div class="mark-section">
+    <!-- Visual Brand System — Guided Logo Construction -->
+    <div class="mark-section" id="vbsSection">
       <div class="mark-heading reveal">
         <div class="mark-label">The Meaning Behind the Mark</div>
-        <p class="mark-intro">Nama dan logo CAFEIN bukan kebetulan. Keduanya lahir dari filosofi yang sama tentang kejernihan pikiran.</p>
+        <p class="mark-intro">Nama dan logo CAFEIN bukan kebetulan. Ikuti tiga langkah berikut untuk melihat bagaimana tiga simbol filosofis menyatu membentuk identitas ini.</p>
       </div>
 
-      <div class="vbs-logo-row reveal reveal-delay-1">
-        <div class="vbs-static-logo">
-          <img src="images/logolight.png" alt="CAFEIN Dark" id="vbs-logo-dark" class="vbs-static-img">
-          <img src="images/logodark.png" alt="CAFEIN Light" id="vbs-logo-light" class="vbs-static-img" style="display:none;">
+      <div class="vbs-logo-row reveal reveal-delay-1" id="vbsStage">
+        <div class="vbs-image-stage" id="vbsImageStage" role="button" tabindex="0" aria-label="Advance the CAFEIN logo construction">
+          <img id="vbs-logo-dark" src="images/logolight.png" alt="" class="vbs-official-logo">
+          <img id="vbs-logo-light" src="images/logodark.png" alt="" class="vbs-official-logo">
+          <img src="images/logolight.png" alt="" class="vbs-art-layer vbs-layer-sun vbs-theme-dark">
+          <img src="images/logodark.png" alt="" class="vbs-art-layer vbs-layer-sun vbs-theme-light">
+          <img src="images/logolight.png" alt="" class="vbs-art-layer vbs-layer-moon vbs-theme-dark">
+          <img src="images/logodark.png" alt="" class="vbs-art-layer vbs-layer-moon vbs-theme-light">
+          <img src="images/logolight.png" alt="" class="vbs-art-layer vbs-layer-needle vbs-theme-dark">
+          <img src="images/logodark.png" alt="" class="vbs-art-layer vbs-layer-needle vbs-theme-light">
+          <img src="images/logolight.png" alt="" class="vbs-art-layer vbs-layer-eye vbs-theme-dark">
+          <img src="images/logodark.png" alt="" class="vbs-art-layer vbs-layer-eye vbs-theme-light">
+          <img src="images/logolight.png" alt="" class="vbs-art-layer vbs-layer-wordmark vbs-theme-dark">
+          <img src="images/logodark.png" alt="" class="vbs-art-layer vbs-layer-wordmark vbs-theme-light">
+          <div class="vbs-blueprint-line" aria-hidden="true"></div>
+          <span class="vbs-eye-socket" aria-hidden="true">
+            <span class="vbs-eye-pupil" id="vbsLogoPupil"></span>
+          </span>
         </div>
-        <div class="vbs-svg-wrapper">
-          <svg class="vbs-svg-mark" id="cafeinMark" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#d4a97a" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#d4a97a" stop-opacity="0"/>
-              </radialGradient>
-              <clipPath id="eyeClip"><ellipse cx="160" cy="100" rx="78" ry="42"/></clipPath>
-            </defs>
-            <ellipse class="vbs-eye-rim" cx="160" cy="100" rx="78" ry="42" fill="none" stroke="var(--accent)" stroke-width="0.8" opacity="0.5"/>
-            <path class="vbs-lid-top" d="M 82 100 Q 160 52 238 100" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-            <path class="vbs-lid-bot" d="M 82 100 Q 160 148 238 100" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-            <circle class="vbs-sun-halo" cx="125" cy="100" r="28" fill="url(#sunGlow)" opacity="0.6"/>
-            <circle class="vbs-sun" cx="125" cy="100" r="18" fill="none" stroke="#d4a97a" stroke-width="1"/>
-            <g class="vbs-rays" stroke="#d4a97a" stroke-width="0.7" opacity="0.5">
-              <line x1="125" y1="75" x2="125" y2="68"/>
-              <line x1="125" y1="125" x2="125" y2="132"/>
-              <line x1="100" y1="100" x2="93" y2="100"/>
-              <line x1="150" y1="100" x2="157" y2="100"/>
-              <line x1="107" y1="82" x2="102" y2="77"/>
-              <line x1="143" y1="82" x2="148" y2="77"/>
-              <line x1="107" y1="118" x2="102" y2="123"/>
-              <line x1="143" y1="118" x2="148" y2="123"/>
-            </g>
-            <g clip-path="url(#eyeClip)">
-              <circle class="vbs-moon-shadow" cx="155" cy="100" r="20" fill="var(--bg)" opacity="0.92"/>
-              <circle class="vbs-moon-crescent" cx="155" cy="100" r="20" fill="none" stroke="#c9b89a" stroke-width="1"/>
-            </g>
-            <circle class="vbs-iris" cx="160" cy="100" r="10" fill="none" stroke="var(--accent)" stroke-width="0.9" opacity="0.8"/>
-            <circle class="vbs-pupil" cx="160" cy="100" r="4" fill="var(--accent)" opacity="0.9"/>
-            <circle class="vbs-reflex" cx="163" cy="97" r="1.5" fill="var(--text)" opacity="0.6"/>
-            <text class="vbs-wordmark" x="160" y="168" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="13" font-weight="300" letter-spacing="10" fill="var(--text)" opacity="0.9">CAFEIN</text>
-            <text class="vbs-submark" x="160" y="182" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="5" font-weight="300" letter-spacing="3.5" fill="var(--text-secondary)" opacity="0.7">MORE THAN JUST COFFEE</text>
-          </svg>
-          <div class="vbs-mark-hint" id="vbsMarkHint">hover · explore the mark</div>
-        </div>
+        <div class="vbs-mark-hint" id="vbsMarkHint">step 01 · click "01. the sun" below to construct the mark</div>
       </div>
 
-      <div class="vbs-philosophy-pills reveal reveal-delay-1">
-        <div class="vbs-pill active" data-target="sun">
+      <div class="vbs-philosophy-pills reveal reveal-delay-1" id="vbsPillsContainer">
+        <button type="button" class="vbs-pill is-next" data-step="1" data-target="sun" aria-pressed="false">
           <span class="vbs-pill-symbol">☀</span>
-          <div><div class="vbs-pill-name">The Sun</div><div class="vbs-pill-sub">Logic · Clarity · Day</div></div>
-        </div>
-        <div class="vbs-pill-connector">+</div>
-        <div class="vbs-pill" data-target="moon">
+          <div class="vbs-pill-info">
+            <div class="vbs-pill-name">01. The Sun</div>
+            <div class="vbs-pill-sub">Rays &amp; C · Logic · Clarity</div>
+          </div>
+        </button>
+
+        <div class="vbs-pill-connector" data-conn="1">+</div>
+
+        <button type="button" class="vbs-pill is-locked" data-step="2" data-target="moon" aria-pressed="false">
           <span class="vbs-pill-symbol">☽</span>
-          <div><div class="vbs-pill-name">The Moon</div><div class="vbs-pill-sub">Creativity · Night · Depth</div></div>
-        </div>
-        <div class="vbs-pill-connector">=</div>
-        <div class="vbs-pill" data-target="eye">
+          <div class="vbs-pill-info">
+            <div class="vbs-pill-name">02. The Moon</div>
+            <div class="vbs-pill-sub">Crescent &amp; A · Depth · Horizon</div>
+          </div>
+        </button>
+
+        <div class="vbs-pill-connector" data-conn="2">=</div>
+
+        <button type="button" class="vbs-pill is-locked" data-step="3" data-target="eye" aria-pressed="false">
           <span class="vbs-pill-symbol">◉</span>
-          <div><div class="vbs-pill-name">The Eye</div><div class="vbs-pill-sub">Consciousness · Focus · CAFEIN</div></div>
-        </div>
+          <div class="vbs-pill-info">
+            <div class="vbs-pill-name">03. The Eye</div>
+            <div class="vbs-pill-sub">Focal Core &amp; CAFEIN</div>
+          </div>
+        </button>
       </div>
 
       <div class="vbs-philosophy reveal reveal-delay-2">
-        <div class="vbs-phil-item">
+        <div class="vbs-phil-item" data-phil-step="1">
           <div class="vbs-phil-num">01</div>
           <div class="vbs-phil-body">
-            <div class="vbs-phil-label">The Name</div>
-            <p class="vbs-phil-text">Berakar dari <em>Caféine</em> Prancis, melacak silsilahnya ke bahasa Arab <strong>Qahwah — قهوة</strong>. Kekuatan yang membangkitkan; ritual kejernihan yang memisahkan pikiran dari bisingnya dunia.</p>
+            <div class="vbs-phil-label">The Name &amp; The Sun</div>
+            <p class="vbs-phil-text">Berakar dari <em>Caféine</em> Prancis dan <strong>Qahwah — قهوة</strong>. Sisi kiri logo memancarkan sinar matahari yang membangkitkan — ritual kejernihan yang memisahkan pikiran dari bisingnya dunia.</p>
           </div>
         </div>
-        <div class="vbs-phil-item">
+        <div class="vbs-phil-item" data-phil-step="2">
           <div class="vbs-phil-num">02</div>
           <div class="vbs-phil-body">
-            <div class="vbs-phil-label">The Mark: Eclipse &amp; Cosmic Eye</div>
-            <p class="vbs-phil-text">Matahari dan bulan sabit melebur menjadi <strong>Mata Kesadaran</strong>. Ketika dua penguasa langit bersatu dalam gerhana batin, waktu berhenti — dan kita mulai melihat ke dalam.</p>
+            <div class="vbs-phil-label">The Moon &amp; Horizon</div>
+            <p class="vbs-phil-text">Lengkungan sabit pada huruf A menampung cahaya matahari dalam gerhana batin, lalu menarik garis tajam ke depan — simbol arah dan kedalaman berpikir.</p>
           </div>
         </div>
-        <div class="vbs-phil-item">
+        <div class="vbs-phil-item" data-phil-step="3">
           <div class="vbs-phil-num">03</div>
           <div class="vbs-phil-body">
             <div class="vbs-phil-label">The Focal Point</div>
-            <p class="vbs-phil-text">Bentuk mata bekerja layaknya lensa batin — menarik pandangan tepat ke pusatnya; rasa tenang sesapan pertama kopi yang mengunci fokus dan mengusir kabut di kepala.</p>
+            <p class="vbs-phil-text">Titik solid di pusat rongga bekerja layaknya lensa mata — menarik pandangan tepat ke tengah, mengunci fokus di sesapan pertama kopi.</p>
           </div>
         </div>
       </div>
@@ -284,17 +295,91 @@
       </div>
 
       <div class="exp-panel-frame">
-        <div class="exp-panel active" data-panel="pagi" style="--img:url(images/experience-pagi.jpg)">
-          <div class="exp-panel-quote">"Kopi pertama selalu yang paling jujur."</div>
-        </div>
-        <div class="exp-panel" data-panel="siang" style="--img:url(images/experience-siang.jpg)">
-          <div class="exp-panel-quote">"Percakapan terbaik terjadi tanpa terburu-buru."</div>
-        </div>
-        <div class="exp-panel" data-panel="sore" style="--img:url(images/experience-sore.jpg)">
-          <div class="exp-panel-quote">"Di sinilah ide setengah jadi akhirnya selesai."</div>
-        </div>
-        <div class="exp-panel" data-panel="malam" style="--img:url(images/experience-malam.jpg)">
-          <div class="exp-panel-quote">"Jam-jam paling sunyi, pikiran paling jernih."</div>
+        <div class="rhythm-visual-stage" data-time="pagi" id="rhythmVisual">
+          <!-- SVG Ilustrasi Satu Ruang, Empat Ritme -->
+          <svg viewBox="0 0 800 520" class="cafe-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Gradasi Cahaya Jendela (Pagi / Siang / Sore) -->
+              <linearGradient id="sunBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" class="beam-start" />
+                <stop offset="100%" stop-color="transparent" />
+              </linearGradient>
+
+              <!-- Pendar Lampu Gantung (Malam) -->
+              <radialGradient id="lampGlow" cx="50%" cy="20%" r="65%">
+                <stop offset="0%" stop-color="#E6C280" stop-opacity="0.28" />
+                <stop offset="50%" stop-color="#C5B396" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+            </defs>
+
+            <!-- 1. ATMOSFER CAHAYA LATAR -->
+            <!-- Pendar Lampu Malam -->
+            <rect width="800" height="520" fill="url(#lampGlow)" class="night-glow" />
+
+            <!-- Sorotan Cahaya Jendela (Berubah posisi via CSS) -->
+            <polygon points="120,60 440,60 680,440 240,440" fill="url(#sunBeam)" class="sun-beam" />
+
+            <!-- 2. ELEMEN ARSITEKTUR RUANG (KONSISTEN) -->
+            <!-- Bingkai Jendela Minimalis -->
+            <g stroke="#C5B396" stroke-opacity="0.22" stroke-width="1" fill="none">
+              <rect x="120" y="60" width="320" height="280" />
+              <line x1="280" y1="60" x2="280" y2="340" />
+              <line x1="120" y1="200" x2="440" y2="200" />
+            </g>
+
+            <!-- Benda Langit di Luar Jendela -->
+            <circle cx="200" cy="130" r="18" class="celestial-sun" />
+            <path d="M 355 110 A 16 16 0 1 0 375 130 A 13 13 0 1 1 355 110 Z" class="celestial-moon" />
+
+            <!-- Lampu Gantung Minimalis (Kanan Atas) -->
+            <g class="pendant-lamp">
+              <line x1="580" y1="0" x2="580" y2="135" stroke="#C5B396" stroke-opacity="0.35" stroke-width="1" />
+              <path d="M 545 160 Q 580 125 615 160 Z" fill="#181816" stroke="#C5B396" stroke-opacity="0.5" stroke-width="1.2" />
+              <circle cx="580" cy="162" r="5" class="lamp-bulb" />
+            </g>
+
+            <!-- Garis Permukaan Meja -->
+            <line x1="60" y1="410" x2="740" y2="410" stroke="#C5B396" stroke-opacity="0.3" stroke-width="1.2" />
+            <line x1="100" y1="418" x2="700" y2="418" stroke="#C5B396" stroke-opacity="0.1" stroke-width="1" />
+
+            <!-- 3. OBJEK DI ATAS MEJA (BERUBAH SESUAI WAKTU) -->
+
+            <!-- A. Cangkir Keramik Hangat (Muncul di Pagi, Sore, Malam) -->
+            <g class="hot-cup" stroke="#C5B396" stroke-width="1.4" fill="none">
+              <!-- Piring Lepek -->
+              <path d="M 340 410 L 440 410" stroke-width="1.5" />
+              <path d="M 352 405 Q 390 412 428 405" />
+              <!-- Badan Cangkir -->
+              <path d="M 360 365 L 365 395 Q 390 407 415 395 L 420 365 Z" fill="#121211" />
+              <!-- Gagang Cangkir -->
+              <path d="M 418 372 C 436 372, 436 392, 416 392" />
+
+              <!-- Uap Kopi (Animasi Mengalun) -->
+              <path d="M 378 352 Q 372 338 380 325 T 378 300" class="steam steam-1" stroke-opacity="0.5" />
+              <path d="M 392 355 Q 398 340 390 325 T 394 295" class="steam steam-2" stroke-opacity="0.35" />
+              <path d="M 405 350 Q 400 338 406 326" class="steam steam-3" stroke-opacity="0.4" />
+            </g>
+
+            <!-- B. Gelas Tinggi Es Kopi (Khusus Siang / Midday) -->
+            <g class="iced-glass" stroke="#C5B396" stroke-width="1.4" fill="none">
+              <!-- Gelas Tinggi -->
+              <path d="M 366 325 L 372 410 L 408 410 L 414 325 Z" fill="#121211" />
+              <!-- Batas Cairan -->
+              <line x1="368" y1="350" x2="412" y2="350" stroke-opacity="0.4" />
+              <!-- Es Batu -->
+              <rect x="377" y="356" width="13" height="13" rx="2" transform="rotate(-12 377 356)" stroke-opacity="0.6" />
+              <rect x="392" y="362" width="12" height="12" rx="2" transform="rotate(15 392 362)" stroke-opacity="0.6" />
+              <!-- Sedotan Tipis -->
+              <line x1="398" y1="305" x2="386" y2="405" stroke-opacity="0.7" />
+            </g>
+
+            <!-- C. Buku Terbuka (Muncul di Sore & Malam untuk kesan reflektif) -->
+            <g class="open-book" stroke="#C5B396" stroke-width="1.1" fill="none">
+              <path d="M 465 408 Q 495 400 520 408 Q 545 400 575 408" />
+              <path d="M 470 404 Q 495 396 520 404 Q 545 396 570 404" stroke-opacity="0.5" />
+            </g>
+          </svg>
         </div>
       </div>
     </div>
@@ -550,99 +635,125 @@
   <!-- 05. STORE — KATALOG PRODUK LOKAL                          -->
   <!-- ========================================================== -->
   <section id="store">
-    <div class="section-label reveal" data-number="04">Store</div>
-    <h2 class="section-title reveal reveal-delay-1">Curated from <em>local</em><br>harvest.</h2>
-    <p class="section-body reveal reveal-delay-2">Setiap produk di sini adalah hasil dari petani dan pengrajin lokal yang kami percaya. Dengan membeli, Anda ikut menjaga ekosistem mereka tetap hidup.</p>
+    <div class="store-header reveal">
+      <div class="store-header-main">
+        <div class="section-label" data-number="04">Store</div>
+        <h2 class="section-title">Curated from <em>local</em><br>harvest.</h2>
+      </div>
+      <p class="store-header-copy">Setiap produk membawa jejak petani dan pengrajin lokal yang kami percaya. Pilih hasil panen yang tepat untuk ritual harian Anda.</p>
+    </div>
 
-    <div class="store-grid reveal reveal-delay-2">
-      <!-- Produk 1 -->
-      <div class="store-card">
-        <div class="store-card-image" style="--img:url(images/arabica.webp);"></div>
+    <div class="store-filters reveal reveal-delay-1" role="group" aria-label="Filter store products">
+      <button class="store-filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Harvest <span>(05)</span></button>
+      <button class="store-filter-btn" type="button" data-filter="coffee" aria-pressed="false">Roasted Beans</button>
+      <button class="store-filter-btn" type="button" data-filter="pantry" aria-pressed="false">Local Pantry</button>
+    </div>
+
+    <div class="store-grid reveal reveal-delay-2" aria-live="polite">
+      <article class="store-card" data-category="coffee">
+        <div class="store-card-media" style="--img: url('images/arabica.webp');">
+          <span class="store-card-badge">1.300 MDPL</span>
+        </div>
         <div class="store-card-body">
-          <div class="store-card-tag">Selaawi Coffee</div>
+          <div class="store-card-meta"><span class="store-card-category">Roasted Beans</span><span class="store-card-weight">250 gr</span></div>
           <h3 class="store-card-title">Selaawi Arabica</h3>
-          <div class="store-card-price">Rp 100.000 <span>/ 250gr</span></div>
-          <p class="store-card-desc">Single origin dari ketinggian 1.300 mdpl. Profil rasa: jeruk, gula merah, dark chocolate.</p>
-          <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20tertarik%20membeli%20Selaawi%20Arabica%20(250gr)" class="btn-primary" target="_blank" style="padding:10px 24px;font-size:0.6rem;width:100%;text-align:center;">
-            <span>Beli via WhatsApp</span>
-          </a>
+          <div class="store-card-notes"><span>Citrus</span><span>Palm Sugar</span><span>Dark Chocolate</span></div>
+          <p class="store-card-desc">Arabika single origin dari kebun Selaawi, tumbuh di ketinggian dan diproses untuk menonjolkan manis yang bersih.</p>
+          <div class="store-card-footer">
+            <div class="store-card-price">Rp 100.000</div>
+            <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20ingin%20memesan%20Selaawi%20Arabica%20(250gr)." class="btn-store" target="_blank" rel="noopener noreferrer"><span>Order</span><span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Produk 2 -->
-      <div class="store-card">
-        <div class="store-card-image" style="--img:url(images/robusta.webp);"></div>
+      <article class="store-card" data-category="coffee">
+        <div class="store-card-media" style="--img: url('images/robusta.webp');">
+          <span class="store-card-badge">Fine Robusta</span>
+        </div>
         <div class="store-card-body">
-          <div class="store-card-tag">Selaawi Coffee</div>
+          <div class="store-card-meta"><span class="store-card-category">Roasted Beans</span><span class="store-card-weight">250 gr</span></div>
           <h3 class="store-card-title">Selaawi Robusta</h3>
-          <div class="store-card-price">Rp 50.000 <span>/ 250gr</span></div>
-          <p class="store-card-desc">Robusta berkualitas tinggi dengan profil rasa dark chocolate, kacang, dan rempah.</p>
-          <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20tertarik%20membeli%20Selaawi%20Robusta%20(250gr)" class="btn-primary" target="_blank" style="padding:10px 24px;font-size:0.6rem;width:100%;text-align:center;">
-            <span>Beli via WhatsApp</span>
-          </a>
+          <div class="store-card-notes"><span>Dark Chocolate</span><span>Peanut</span><span>Warm Spice</span></div>
+          <p class="store-card-desc">Robusta pilihan dengan body penuh dan rasa cokelat yang dalam, berasal dari kemitraan petani Selaawi.</p>
+          <div class="store-card-footer">
+            <div class="store-card-price">Rp 50.000</div>
+            <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20ingin%20memesan%20Selaawi%20Robusta%20(250gr)." class="btn-store" target="_blank" rel="noopener noreferrer"><span>Order</span><span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Produk 3 -->
-      <div class="store-card">
-        <div class="store-card-image" style="--img:url(images/arabica1kg.webp);"></div>
-        <div class="store-card-body">
-          <div class="store-card-tag">Selaawi Coffee</div>
-          <h3 class="store-card-title">Selaawi Arabica</h3>
-          <div class="store-card-price">Rp 380.000 <span>/ 1kg</span></div>
-          <p class="store-card-desc">Single origin dari ketinggian 1.300 mdpl. Profil rasa: jeruk, gula merah, dark chocolate.</p>
-          <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20tertarik%20membeli%20Selaawi%20Arabica%20(250gr)" class="btn-primary" target="_blank" style="padding:10px 24px;font-size:0.6rem;width:100%;text-align:center;">
-            <span>Beli via WhatsApp</span>
-          </a>
+      <article class="store-card" data-category="coffee">
+        <div class="store-card-media" style="--img: url('images/arabica1kg.webp');">
+          <span class="store-card-badge">Roastery Pack</span>
         </div>
-      </div>
+        <div class="store-card-body">
+          <div class="store-card-meta"><span class="store-card-category">Roasted Beans</span><span class="store-card-weight">1.000 gr</span></div>
+          <h3 class="store-card-title">Selaawi Arabica — Reserve</h3>
+          <div class="store-card-notes"><span>Citrus</span><span>Palm Sugar</span><span>Dark Chocolate</span></div>
+          <p class="store-card-desc">Format reserve untuk seduhan rutin, dengan karakter arabika Selaawi yang seimbang dari awal hingga akhir.</p>
+          <div class="store-card-footer">
+            <div class="store-card-price">Rp 380.000</div>
+            <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20ingin%20memesan%20Selaawi%20Arabica%20(1kg)." class="btn-store" target="_blank" rel="noopener noreferrer"><span>Order</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
 
-      <!-- Produk 4 -->
-      <div class="store-card">
-        <div class="store-card-image" style="--img:url(images/robusta1kg.webp);"></div>
-        <div class="store-card-body">
-          <div class="store-card-tag">Selaawi Coffee</div>
-          <h3 class="store-card-title">Selaawi Robusta</h3>
-          <div class="store-card-price">Rp 180.000 <span>/ 1kg</span></div>
-          <p class="store-card-desc">Robusta berkualitas tinggi dengan profil rasa dark chocolate, kacang, dan rempah.</p>
-          <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20tertarik%20membeli%20Kopi%20Bubuk%20Selaawi%20(200gr)" class="btn-primary" target="_blank" style="padding:10px 24px;font-size:0.6rem;width:100%;text-align:center;">
-            <span>Beli via WhatsApp</span>
-          </a>
+      <article class="store-card" data-category="coffee">
+        <div class="store-card-media" style="--img: url('images/robusta1kg.webp');">
+          <span class="store-card-badge">Roastery Pack</span>
         </div>
-      </div>
+        <div class="store-card-body">
+          <div class="store-card-meta"><span class="store-card-category">Roasted Beans</span><span class="store-card-weight">1.000 gr</span></div>
+          <h3 class="store-card-title">Selaawi Robusta — Reserve</h3>
+          <div class="store-card-notes"><span>Dark Chocolate</span><span>Peanut</span><span>Warm Spice</span></div>
+          <p class="store-card-desc">Pilihan satu kilogram untuk stok lebih panjang, dengan body mantap dan profil rasa yang konsisten.</p>
+          <div class="store-card-footer">
+            <div class="store-card-price">Rp 180.000</div>
+            <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20ingin%20memesan%20Selaawi%20Robusta%20(1kg)." class="btn-store" target="_blank" rel="noopener noreferrer"><span>Order</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
 
-      <!-- Produk 5 -->
-      <div class="store-card">
-        <div class="store-card-image" style="--img:url(images/aren.webp);"></div>
-        <div class="store-card-body">
-          <div class="store-card-tag">Lokal</div>
-          <h3 class="store-card-title">Gula Aren Lokal</h3>
-          <div class="store-card-price">Rp 40.000 <span>/ 500ml</span></div>
-          <p class="store-card-desc">Gula aren murni dari Desa Selaawi. Diproses secara tradisional tanpa bahan pengawet.</p>
-          <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20tertarik%20membeli%20Madu%20Hutan%20Selaawi%20(500ml)" class="btn-primary" target="_blank" style="padding:10px 24px;font-size:0.6rem;width:100%;text-align:center;">
-            <span>Beli via WhatsApp</span>
-          </a>
+      <article class="store-card" data-category="pantry">
+        <div class="store-card-media" style="--img: url('images/aren.webp');">
+          <span class="store-card-badge">Artisanal</span>
         </div>
-      </div>
+        <div class="store-card-body">
+          <div class="store-card-meta"><span class="store-card-category">Local Pantry</span><span class="store-card-weight">500 ml</span></div>
+          <h3 class="store-card-title">Gula Aren Cair Murni</h3>
+          <div class="store-card-notes"><span>Palm Sugar</span><span>Caramel</span><span>Small Batch</span></div>
+          <p class="store-card-desc">Gula aren dari pengrajin Selaawi, dimasak perlahan dengan cara tradisional tanpa bahan pengawet.</p>
+          <div class="store-card-footer">
+            <div class="store-card-price">Rp 40.000</div>
+            <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20ingin%20memesan%20Gula%20Aren%20Cair%20Murni%20(500ml)." class="btn-store" target="_blank" rel="noopener noreferrer"><span>Order</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
 
-      <!-- Produk 6 — placeholder untuk produk baru -->
-      <div class="store-card store-card-placeholder">
-        <div class="store-card-image" style="--img:url(images/coming-soon.jpg);"></div>
-        <div class="store-card-body">
-          <div class="store-card-tag">Coming Soon</div>
-          <h3 class="store-card-title">Produk Lokal Lainnya</h3>
-          <div class="store-card-price">—</div>
-          <p class="store-card-desc">Kami sedang menjajaki kolaborasi dengan lebih banyak petani dan pengrajin lokal.</p>
-          <a href="#join-team" class="btn-ghost" style="padding:10px 24px;font-size:0.6rem;width:100%;text-align:center;display:block;">
-            Jadi Mitra Lokal
-          </a>
+      <article class="store-card store-card-placeholder" data-category="collaboration">
+        <div class="store-card-media">
+          <span class="store-card-badge">Open Curation</span>
         </div>
-      </div>
+        <div class="store-card-body">
+          <div class="store-card-meta"><span class="store-card-category">Local Partners</span><span class="store-card-weight">By invitation</span></div>
+          <h3 class="store-card-title">A place for local makers.</h3>
+          <div class="store-card-notes"><span>Local Craft</span><span>New Stories</span></div>
+          <p class="store-card-desc">Kami membuka kurasi bagi petani dan pengrajin yang ingin memperkenalkan hasil terbaiknya melalui CAFEIN.</p>
+          <div class="store-card-footer">
+            <div class="store-card-price">For collaborators</div>
+            <a href="#join-team" class="btn-ghost store-card-collab-link"><span>Collaborate</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
     </div>
 
     <!-- Store CTA -->
     <div class="store-cta reveal reveal-delay-3">
-      <p>Ingin produk lokal Anda di sini? <a href="#join-team">Jadi mitra CAFEIN</a> dan bantu kami membawa lebih banyak hasil bumi lokal ke meja Anda.</p>
+      <div class="store-cta-copy">
+        <span class="store-cta-eyebrow">Roastery &amp; Wholesale</span>
+        <p>Merencanakan pesanan untuk kantor, acara, atau bisnis? Hubungi kami untuk harga khusus dan pilihan roast dalam jumlah besar.</p>
+      </div>
+      <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20ingin%20berdiskusi%20tentang%20pemesanan%20roastery%20dan%20wholesale." class="btn-ghost" target="_blank" rel="noopener noreferrer">Discuss a custom order <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -683,36 +794,54 @@
   <!-- 07. IMPACT — DAMPAK SOSIAL                                 -->
   <!-- ========================================================== -->
   <section id="impact">
-    <div class="section-label reveal" data-number="06">Our Impact</div>
-    <h2 class="section-title reveal reveal-delay-1">Every sip<br>has a <em>story.</em></h2>
-    <p class="section-body reveal reveal-delay-2">Setiap produk yang Anda beli dari CAFEIN adalah langkah kecil untuk menjaga ekosistem lokal tetap hidup.</p>
-
-    <div class="impact-grid reveal reveal-delay-2">
-      <div class="impact-card">
-        <div class="impact-number">1</div>
-        <div class="impact-content">
-          <h3>Petani Lokal</h3>
-          <p>Kami bekerja langsung dengan koperasi petani di Selaawi dan sekitarnya, memastikan mereka mendapat harga yang adil.</p>
-        </div>
+    <div class="impact-header reveal">
+      <div class="impact-header-main">
+        <div class="section-label" data-number="06">Our Impact</div>
+        <h2 class="section-title">Every sip<br>has a <em>story.</em></h2>
       </div>
-      <div class="impact-card">
-        <div class="impact-number">2</div>
-        <div class="impact-content">
-          <h3>Pengrajin Lokal</h3>
-          <p>Gula aren, madu hutan, dan produk lokal lainnya kami ambil dari pengrajin yang menjaga metode tradisional.</p>
-        </div>
-      </div>
-      <div class="impact-card">
-        <div class="impact-number">3</div>
-        <div class="impact-content">
-          <h3>Lingkungan</h3>
-          <p>Kami mendukung praktik pertanian berkelanjutan dan pengemasan ramah lingkungan untuk setiap produk.</p>
-        </div>
-      </div>
+      <p class="impact-header-copy">Rantai nilai yang adil dimulai dari hubungan yang terbuka—dari kebun dan bengkel pengrajin, hingga pilihan yang sampai di tangan Anda.</p>
     </div>
 
-    <blockquote class="impact-quote reveal reveal-delay-3">
-      "Kami percaya bahwa <em>kebaikan</em> adalah rasa yang paling penting."
+    <div class="impact-grid reveal reveal-delay-2">
+      <article class="impact-card">
+        <div class="impact-card-top">
+          <span class="impact-number">01</span>
+          <span class="impact-metric">Direct Trade</span>
+        </div>
+        <div class="impact-card-content">
+          <h3>Kemitraan Petani Selaawi</h3>
+          <p>Kami bekerja langsung dengan petani dan koperasi Selaawi, membangun percakapan terbuka tentang mutu, biaya produksi, dan harga panen yang layak. Kemitraan jangka panjang memberi kepastian bagi kebun sekaligus menjaga karakter kopi di setiap musim.</p>
+        </div>
+        <div class="impact-card-foot">Keadilan harga panen</div>
+      </article>
+      <article class="impact-card">
+        <div class="impact-card-top">
+          <span class="impact-number">02</span>
+          <span class="impact-metric">100% Local</span>
+        </div>
+        <div class="impact-card-content">
+          <h3>Pelestarian Pengrajin Tradisional</h3>
+          <p>Gula aren dan hasil lokal lainnya kami kurasi dari pengrajin yang menjaga pengetahuan turun-temurun. Pembelian yang konsisten membantu keterampilan tetap bernilai dan perputaran ekonomi tinggal lebih dekat dengan desa.</p>
+        </div>
+        <div class="impact-card-foot">Ekonomi desa berkelanjutan</div>
+      </article>
+      <article class="impact-card">
+        <div class="impact-card-top">
+          <span class="impact-number">03</span>
+          <span class="impact-metric">Low-Impact</span>
+        </div>
+        <div class="impact-card-content">
+          <h3>Kesadaran Ekologis &amp; Kemasan</h3>
+          <p>Kami terus memilih bahan dan proses dengan jejak yang lebih ringan, mengurangi kemasan yang tidak perlu, serta mendukung praktik budidaya yang menjaga tanah dan sumber daya untuk musim berikutnya.</p>
+        </div>
+        <div class="impact-card-foot">Jejak karbon minimal</div>
+      </article>
+    </div>
+
+    <blockquote class="impact-manifesto reveal reveal-delay-3">
+      <span class="impact-manifesto-mark" aria-hidden="true">“</span>
+      <p>Kami percaya bahwa <em>kebaikan</em> adalah rasa yang paling penting.</p>
+      <span class="impact-manifesto-label">CAFEIN Sourcing &amp; Sustainability Commitment</span>
     </blockquote>
   </section>
 
@@ -759,49 +888,207 @@
     <div class="section-label reveal" data-number="08">Join Our Team</div>
     <h2 class="section-title reveal reveal-delay-1">Maybe you<br><em>belong</em> here.</h2>
 
-    <div class="team-layout">
-      <div class="founder-card reveal reveal-delay-1" style="--img:url(images/founder-perdiansyah.jpg)">
-        <div class="founder-overlay">
-          <div class="founder-name">Perdiansyah</div>
-          <div class="founder-role">Founder, CAFEIN</div>
-        </div>
+    <div class="founder-dossier reveal reveal-delay-1">
+      <aside class="dossier-sidebar" role="radiogroup" aria-label="Founder profile sections">
+        <input class="dossier-radio" type="radio" name="founder-tab" id="ftab-1" checked aria-label="01. The Vision">
+        <label class="dossier-tab" for="ftab-1" title="01. The Vision">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 12s3.2-5 9.5-5 9.5 5 9.5 5-3.2 5-9.5 5-9.5-5-9.5-5Z"/>
+            <circle cx="12" cy="12" r="2.4"/>
+          </svg>
+          <span class="dossier-tab-text">01. The Vision</span>
+        </label>
+        <input class="dossier-radio" type="radio" name="founder-tab" id="ftab-2" aria-label="02. The Craft">
+        <label class="dossier-tab" for="ftab-2" title="02. The Craft">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 8h12l-1 11H6L5 8Z"/>
+            <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H16"/>
+            <path d="M8 5c0-1 .8-1.6.8-2.5M12 5c0-1 .8-1.6.8-2.5"/>
+          </svg>
+          <span class="dossier-tab-text">02. The Craft</span>
+        </label>
+        <input class="dossier-radio" type="radio" name="founder-tab" id="ftab-3" aria-label="03. Why Join Us">
+        <label class="dossier-tab" for="ftab-3" title="03. Why Join Us">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8" r="3"/>
+            <path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20"/>
+            <path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a4.5 4.5 0 0 1 2.5 4v2"/>
+          </svg>
+          <span class="dossier-tab-text">03. Why Join Us</span>
+        </label>
+        <img class="dossier-avatar" src="images/founder-perdiansyah.jpg" alt="">
+      </aside>
+
+      <div class="dossier-content-area">
+        <article class="dossier-panel dossier-panel--vision">
+          <div class="dossier-panel-kicker">
+            <span class="dossier-step-number">01</span>
+            <span class="dossier-step-label">The Vision</span>
+          </div>
+          <h3>A place that gives people room to pause.</h3>
+          <p class="dossier-quote">“CAFEIN dimulai dari satu keyakinan sederhana — kopi bisa menjadi alasan bagi orang untuk berhenti sejenak. Saya ingin membangun ruang yang membuat jeda itu terasa berarti.”</p>
+          <span class="dossier-attribution">— Perdiansyah, Founder</span>
+          <div class="dossier-tags">
+            <span class="dossier-tag">Coffee culture</span>
+            <span class="dossier-tag">Hospitality</span>
+            <span class="dossier-tag">Community</span>
+          </div>
+        </article>
+
+        <article class="dossier-panel dossier-panel--craft">
+          <div class="dossier-panel-kicker">
+            <span class="dossier-step-number">02</span>
+            <span class="dossier-step-label">The Craft</span>
+          </div>
+          <h3>Care lives in the details.</h3>
+          <p class="dossier-quote">“Kualitas terasa dari hal-hal kecil: biji yang dipilih dengan cermat, racikan yang konsisten, ruang yang nyaman, dan cara kami menyambut setiap tamu.”</p>
+          <span class="dossier-attribution">— Perdiansyah, Founder</span>
+          <div class="dossier-tags">
+            <span class="dossier-tag">Coffee craft</span>
+            <span class="dossier-tag">Daily details</span>
+            <span class="dossier-tag">Consistency</span>
+          </div>
+        </article>
+
+        <article class="dossier-panel dossier-panel--join">
+          <div class="dossier-panel-kicker">
+            <span class="dossier-step-number">03</span>
+            <span class="dossier-step-label">Why Join Us</span>
+          </div>
+          <h3>Make thoughtful work, together.</h3>
+          <p class="dossier-quote">“Kami mencari orang yang ingin terus belajar, peduli pada detail, dan percaya bahwa pengalaman baik dibangun bersama. Setiap peran ikut membentuk cerita CAFEIN.”</p>
+          <span class="dossier-attribution">— Perdiansyah, Founder</span>
+          <div class="dossier-tags">
+            <span class="dossier-tag">Grow together</span>
+            <span class="dossier-tag">Local roots</span>
+            <span class="dossier-tag">Open roles</span>
+          </div>
+        </article>
       </div>
-      <div class="founder-note reveal reveal-delay-2">
-        <p class="founder-quote">"CAFEIN dimulai dari satu orang dengan satu keyakinan sederhana — bahwa kopi bisa jadi alasan orang berhenti sejenak. Sekarang, saatnya mencari orang-orang yang percaya hal yang sama, untuk membangunnya bersama."</p>
-        <div class="founder-signoff">— Perdiansyah, Founder</div>
+
+      <figure class="dossier-photo">
+        <img src="images/founder-perdiansyah.jpg" alt="Perdiansyah, Founder of CAFEIN">
+      </figure>
+
+      <div class="dossier-nameplate">
+        <h3>Perdiansyah</h3>
+        <span>Founder · CAFEIN</span>
       </div>
     </div>
 
     <!-- Join Tim -->
     <div class="roles-section reveal reveal-delay-2">
       <div class="roles-heading">Open Roles</div>
-      <div class="roles-list">
-        <div class="role-item">
-          <div class="role-name">Barista</div>
-          <div class="role-desc">Meracik kopi dengan presisi dan rasa yang konsisten.</div>
+      <div class="roles-ribbon-wrapper">
+        <div class="roles-ribbon-row" role="group" aria-label="Primary opportunities">
+          <div class="ribbon-track scroll-left">
+            <div class="ribbon-set">
+              <button class="role-ribbon-card" type="button" data-role="Head Barista">
+                <span class="role-ribbon-index">01</span>
+                <span class="role-ribbon-name">Head Barista</span>
+                <span class="role-ribbon-status">Full-time</span>
+                <span class="role-ribbon-symbol" aria-hidden="true">✦</span>
+              </button>
+              <button class="role-ribbon-card" type="button" data-role="Creative &amp; Brand Director">
+                <span class="role-ribbon-index">02</span>
+                <span class="role-ribbon-name">Creative &amp; Brand Director</span>
+                <span class="role-ribbon-status">Full-time</span>
+                <span class="role-ribbon-symbol" aria-hidden="true">✦</span>
+              </button>
+              <button class="role-ribbon-card" type="button" data-role="Roastery Apprentice">
+                <span class="role-ribbon-index">03</span>
+                <span class="role-ribbon-name">Roastery Apprentice</span>
+                <span class="role-ribbon-status">Part-time</span>
+                <span class="role-ribbon-symbol" aria-hidden="true">✦</span>
+              </button>
+            </div>
+            <div class="ribbon-set" aria-hidden="true">
+              <button class="role-ribbon-card" type="button" data-role="Head Barista" tabindex="-1">
+                <span class="role-ribbon-index">01</span>
+                <span class="role-ribbon-name">Head Barista</span>
+                <span class="role-ribbon-status">Full-time</span>
+                <span class="role-ribbon-symbol">✦</span>
+              </button>
+              <button class="role-ribbon-card" type="button" data-role="Creative &amp; Brand Director" tabindex="-1">
+                <span class="role-ribbon-index">02</span>
+                <span class="role-ribbon-name">Creative &amp; Brand Director</span>
+                <span class="role-ribbon-status">Full-time</span>
+                <span class="role-ribbon-symbol">✦</span>
+              </button>
+              <button class="role-ribbon-card" type="button" data-role="Roastery Apprentice" tabindex="-1">
+                <span class="role-ribbon-index">03</span>
+                <span class="role-ribbon-name">Roastery Apprentice</span>
+                <span class="role-ribbon-status">Part-time</span>
+                <span class="role-ribbon-symbol">✦</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="role-item">
-          <div class="role-name">Kitchen</div>
-          <div class="role-desc">Menyiapkan menu pendamping dengan standar yang sama tingginya dengan kopi kami.</div>
-        </div>
-        <div class="role-item">
-          <div class="role-name">Service</div>
-          <div class="role-desc">Menjaga setiap pengalaman tamu tetap hangat dan diperhatikan.</div>
-        </div>
-        <div class="role-item">
-          <div class="role-name">Marketing</div>
-          <div class="role-desc">Menceritakan CAFEIN ke dunia dengan cara yang jujur, bukan berisik.</div>
-        </div>
-        <div class="role-item">
-          <div class="role-name">Creative</div>
-          <div class="role-desc">Menjaga identitas visual dan suasana CAFEIN tetap utuh di setiap detail.</div>
-        </div>
-        <div class="role-item">
-          <div class="role-name">Management</div>
-          <div class="role-desc">Membantu operasional harian berjalan rapi tanpa kehilangan karakter.</div>
+
+        <div class="roles-ribbon-row" role="group" aria-label="Supporting and collaborative opportunities">
+          <div class="ribbon-track scroll-right">
+            <div class="ribbon-set">
+              <button class="role-ribbon-card" type="button" data-role="Slow Bar Host">
+                <span class="role-ribbon-index">04</span>
+                <span class="role-ribbon-name">Slow Bar Host</span>
+                <span class="role-ribbon-status">Part-time</span>
+                <span class="role-ribbon-symbol" aria-hidden="true">◉</span>
+              </button>
+              <button class="role-ribbon-card" type="button" data-role="Visual Content Creator">
+                <span class="role-ribbon-index">05</span>
+                <span class="role-ribbon-name">Visual Content Creator</span>
+                <span class="role-ribbon-status">Collab</span>
+                <span class="role-ribbon-symbol" aria-hidden="true">◉</span>
+              </button>
+              <button class="role-ribbon-card" type="button" data-role="Open Collaboration">
+                <span class="role-ribbon-index">06</span>
+                <span class="role-ribbon-name">Open Collaboration</span>
+                <span class="role-ribbon-status">Collab</span>
+                <span class="role-ribbon-symbol" aria-hidden="true">◉</span>
+              </button>
+            </div>
+            <div class="ribbon-set" aria-hidden="true">
+              <button class="role-ribbon-card" type="button" data-role="Slow Bar Host" tabindex="-1">
+                <span class="role-ribbon-index">04</span>
+                <span class="role-ribbon-name">Slow Bar Host</span>
+                <span class="role-ribbon-status">Part-time</span>
+                <span class="role-ribbon-symbol">◉</span>
+              </button>
+              <button class="role-ribbon-card" type="button" data-role="Visual Content Creator" tabindex="-1">
+                <span class="role-ribbon-index">05</span>
+                <span class="role-ribbon-name">Visual Content Creator</span>
+                <span class="role-ribbon-status">Collab</span>
+                <span class="role-ribbon-symbol">◉</span>
+              </button>
+              <button class="role-ribbon-card" type="button" data-role="Open Collaboration" tabindex="-1">
+                <span class="role-ribbon-index">06</span>
+                <span class="role-ribbon-name">Open Collaboration</span>
+                <span class="role-ribbon-status">Collab</span>
+                <span class="role-ribbon-symbol">◉</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-      <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20tertarik%20untuk%20bergabung%20dengan%20tim%20CAFEIN." class="btn-primary" target="_blank" style="margin-top:40px;"><span>Join Our Team</span></a>
+
+      <form class="roles-application-form" id="joinForm" aria-labelledby="roles-application-title" action="https://wa.me/6282262925446" method="get" target="_blank" rel="noopener noreferrer">
+        <div class="roles-application-copy">
+          <h3 id="roles-application-title">Find your place at CAFEIN.</h3>
+          <label for="joinRole">Position of interest</label>
+          <select id="joinRole" aria-describedby="roles-application-hint" required>
+            <option value="" selected disabled>Choose an open role</option>
+            <option value="Head Barista">Head Barista</option>
+            <option value="Creative &amp; Brand Director">Creative &amp; Brand Director</option>
+            <option value="Roastery Apprentice">Roastery Apprentice</option>
+            <option value="Slow Bar Host">Slow Bar Host</option>
+            <option value="Visual Content Creator">Visual Content Creator</option>
+            <option value="Open Collaboration">Open Collaboration</option>
+          </select>
+          <p id="roles-application-hint">Choose a role and continue the conversation with us on WhatsApp.</p>
+          <input type="hidden" id="joinMessage" name="text" value="Halo CAFEIN, saya tertarik untuk bergabung dengan tim CAFEIN.">
+        </div>
+        <button class="btn-primary roles-application-submit" type="submit"><span>Continue via WhatsApp</span></button>
+      </form>
     </div>
 
     <!-- Partner Lokal -->
@@ -825,11 +1112,15 @@
       <div class="location-info reveal reveal-delay-1">
         <div class="location-block">
           <div class="location-label">Address</div>
-          <div class="location-value">kp. selaawi, ds. buniasih, kec. kadipaten, kab. tasikmalaya</div>
+          <div class="location-value">Kp. Selaawi, Ds. Buniasih, Kec. Kadipaten, Kab. Tasikmalaya</div>
         </div>
-        <div class="location-block">
+        <div class="location-block location-hours">
           <div class="location-label">Hours</div>
           <div class="location-value">Setiap hari · 09.00 – 22.00</div>
+          <div class="location-status is-closed" id="liveSpaceStatus" role="status" aria-live="polite">
+            <span class="location-status-dot" aria-hidden="true"></span>
+            <span class="location-status-text">Resting · Opens daily at 09.00</span>
+          </div>
         </div>
         <div class="location-block">
           <div class="location-label">Contact</div>
@@ -843,7 +1134,7 @@
             <a href="#" target="_blank">TikTok</a>
           </div>
         </div>
-        <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20ingin%20berkunjung." class="btn-ghost" target="_blank" style="margin-top:12px;">Chat with us</a>
+        <a href="https://wa.me/6282262925446?text=Halo%20CAFEIN%2C%20saya%20ingin%20berkunjung." class="btn-ghost location-contact-link" target="_blank" rel="noopener noreferrer">Chat with us</a>
       </div>
       <div class="location-map reveal reveal-delay-2">
         <iframe
@@ -854,46 +1145,73 @@
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen>
         </iframe>
+        <div class="location-map-card">
+          <span class="location-map-card-label">Coordinates · Selaawi</span>
+          <p>Kp. Selaawi, Tasikmalaya<br>West Java, Indonesia</p>
+          <a href="https://www.google.com/maps?q=kp.+selaawi,+ds.+buniasih,+kec.+kadipaten,+kab.+tasikmalaya" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
 
-    <blockquote class="closing-quote reveal reveal-delay-3">
-      "Some people come for the coffee.<br>Some come for the <em>atmosphere.</em><br>The right people come for both."
-    </blockquote>
+    <div class="closing-monument reveal reveal-delay-3">
+      <div class="closing-horizon" aria-hidden="true"></div>
+      <div class="closing-orbit" aria-hidden="true">
+        <span>☀</span><i></i><span>◉</span><i></i><span>☽</span>
+      </div>
+      <blockquote class="closing-monument-quote">
+        Some people come for the coffee.<br>
+        Some come for the <em>atmosphere.</em><br>
+        The right people come for both.
+      </blockquote>
+      <span class="closing-monument-label">CAFEIN · MORE THAN JUST COFFEE</span>
+    </div>
   </section>
 
   <!-- ========================================================== -->
   <!-- 11. FOOTER                                                  -->
   <!-- ========================================================== -->
   <footer>
-    <div class="footer-inner">
-      <div class="footer-left">
-        <div class="footer-logo">CAFEIN</div>
-        <div class="footer-tagline">Coffee · People · Ideas</div>
-        <div class="footer-tagline" style="font-size:0.6rem;opacity:0.5;margin-top:4px;">🌱 Mendukung produk lokal Indonesia</div>
+    <div class="footer-top">
+      <div class="footer-colophon">
+        <span class="footer-kicker">Coffee · People · Ideas</span>
+        <h2>Leave room<br>for <em>good things.</em></h2>
+        <p>CAFEIN adalah ruang untuk kopi yang dirawat dengan saksama, cerita yang tumbuh bersama, dan jeda yang terasa berarti.</p>
+        <span class="footer-local-note">Rooted in Selaawi · Made to be shared</span>
       </div>
-      <div class="footer-center">
-        <ul class="footer-nav">
-          <li><a href="#philosophy">Philosophy</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#menu">Menu</a></li>
-          <li><a href="#store">Store</a></li>
-          <li><a href="#journal">Journal</a></li>
-          <li><a href="#join-team">Join Our Team</a></li>
-          <li><a href="#location">Location</a></li>
-        </ul>
-      </div>
-      <div class="footer-right">
-        <div class="footer-social">
-          <a href="https://www.instagram.com/syah__studio/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://wa.me/6282262925446" target="_blank">WhatsApp</a>
-          <a href="#join-team" style="opacity:0.6;">Jadi Mitra Lokal</a>
+      <nav class="footer-navigation" aria-label="Footer navigation">
+        <div class="footer-nav-column">
+          <h3>Explore</h3>
+          <a href="#philosophy">Philosophy</a>
+          <a href="#experience">Experience</a>
+          <a href="#menu">Menu</a>
+          <a href="#store">Store</a>
+          <a href="#journal">Journal</a>
         </div>
-      </div>
+        <div class="footer-nav-column">
+          <h3>Connect</h3>
+          <a href="https://www.instagram.com/syah__studio/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://wa.me/6282262925446" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a href="mailto:syah.groups@gmail.com">Email us ↗</a>
+          <a href="#join-team">Join our team</a>
+        </div>
+        <div class="footer-nav-column footer-visit-column">
+          <h3>Visit</h3>
+          <p>Every day<br>09.00 – 22.00</p>
+          <p>Kp. Selaawi, Tasikmalaya<br>Indonesia</p>
+          <a href="https://www.google.com/maps?q=kp.+selaawi,+ds.+buniasih,+kec.+kadipaten,+kab.+tasikmalaya" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+        </div>
+      </nav>
     </div>
+
+    <div class="footer-display-mark" aria-hidden="true">
+      <img id="footer-logo-dark" src="images/logolight.png" alt="" class="footer-display-logo">
+      <img id="footer-logo-light" src="images/logodark.png" alt="" class="footer-display-logo">
+    </div>
+
     <div class="footer-bottom">
-      <div class="footer-copy">© 2026 CAFEIN. All rights reserved.</div>
-      <div class="footer-made">Crafted with conviction. 🌱</div>
+      <span>© 2026 CAFEIN</span>
+      <span>Tasikmalaya, Indonesia</span>
+      <a href="#hero" id="footer-back-to-top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 

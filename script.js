@@ -15,7 +15,6 @@
 
   const DOM = {
     preloader: $('#preloader'),
-    preloaderFill: $('#preloaderFill'),
     preloaderCount: $('#preloaderCount'),
     html: document.documentElement,
     themeToggle: $('#themeToggle'),
@@ -25,8 +24,8 @@
     navLogoLight: $('#nav-logo-light'),
     heroLogoDark: $('#hero-logo-dark'),
     heroLogoLight: $('#hero-logo-light'),
-    preloaderLogoDark: $('#preloader-logo-dark'),
-    preloaderLogoLight: $('#preloader-logo-light'),
+    footerLogoDark: $('#footer-logo-dark'),
+    footerLogoLight: $('#footer-logo-light'),
     navbar: $('#navbar'),
     hamburger: $('#hamburger'),
     mobileMenu: $('#mobileMenu'),
@@ -63,57 +62,126 @@
     progress: 0,
     timer: null,
     completed: false,
+    isSplitting: false,
+    stage: null,
+    frameLit: null,
+    pupil: null,
+    gazeKeyframes: [
+      { progress: 0, x: 4, y: 0 },
+      { progress: 18, x: 4, y: 0 },
+      { progress: 22, x: 0, y: -4 },
+      { progress: 38, x: 0, y: -4 },
+      { progress: 42, x: -4, y: 0 },
+      { progress: 58, x: -4, y: 0 },
+      { progress: 62, x: 0, y: 4 },
+      { progress: 99, x: 0, y: 4 },
+      { progress: 100, x: 0, y: 0 }
+    ],
+    razorLine: null,
+    curtainTop: null,
+    curtainBottom: null,
 
     init() {
       if (!DOM.preloader) return;
-      this.setLogo();
+      this.stage = $('#paviconStage');
+      this.frameLit = $('#paviconFrameLit');
+      this.pupil = $('#paviconPupil');
+      this.razorLine = $('#horizonRazorLine');
+      this.curtainTop = $('#curtainTop');
+      this.curtainBottom = $('#curtainBottom');
+
+      this.alignSplitLine();
+      window.addEventListener('resize', () => this.alignSplitLine());
 
       window.addEventListener('load', () => {
-        setTimeout(() => { this.completed = true; }, 300);
+        setTimeout(() => { this.completed = true; }, 450);
       });
 
       document.addEventListener('readystatechange', () => {
         if (document.readyState === 'complete') {
-          setTimeout(() => { this.completed = true; }, 300);
+          setTimeout(() => { this.completed = true; }, 450);
         }
       });
 
       setTimeout(() => { this.completed = true; }, 8000);
 
-      this.timer = setInterval(() => this.update(), 40);
+      this.timer = setInterval(() => this.update(), 38);
     },
 
-    setLogo() {
-      const dark = localStorage.getItem('theme') !== 'light';
-      if (DOM.preloaderLogoDark) DOM.preloaderLogoDark.style.display = dark ? 'block' : 'none';
-      if (DOM.preloaderLogoLight) DOM.preloaderLogoLight.style.display = dark ? 'none' : 'block';
+    alignSplitLine() {
+      if (!this.stage) return;
+      const rect = this.stage.getBoundingClientRect();
+      // The supplied logo's horizontal needle sits at 48.3% of its height.
+      const needleAxisY = rect.top + rect.height * 0.483;
+      const viewportHeight = window.innerHeight;
+
+      if (this.razorLine) {
+        this.razorLine.style.top = `${needleAxisY}px`;
+      }
+      if (this.curtainTop && this.curtainBottom) {
+        this.curtainTop.style.height = `${needleAxisY}px`;
+        this.curtainBottom.style.height = `${viewportHeight - needleAxisY}px`;
+      }
+    },
+
+    renderSweep(val) {
+      const rounded = Math.floor(val);
+      if (DOM.preloaderCount) DOM.preloaderCount.textContent = rounded;
+
+      if (this.frameLit) {
+        this.frameLit.style.setProperty('--sweep', val.toFixed(1) + '%');
+      }
+
+      if (this.pupil) {
+        const segment = this.gazeKeyframes.findIndex((frame, index) => index > 0 && val <= frame.progress);
+        const start = this.gazeKeyframes[Math.max(segment - 1, 0)];
+        const end = this.gazeKeyframes[segment === -1 ? this.gazeKeyframes.length - 1 : segment];
+        const segmentProgress = Math.min((val - start.progress) / (end.progress - start.progress), 1);
+        const easedProgress = segmentProgress * segmentProgress * (3 - 2 * segmentProgress);
+        const x = start.x + (end.x - start.x) * easedProgress;
+        const y = start.y + (end.y - start.y) * easedProgress;
+        const scale = val >= 100 ? 1 : 0.92;
+
+        this.pupil.classList.add('is-awake');
+        this.pupil.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${scale})`;
+      }
+
+      if (val >= 84) {
+        this.alignSplitLine();
+        DOM.preloader?.classList.add('razor-active');
+      }
+    },
+
+    triggerSplitCurtain() {
+      if (this.isSplitting) return;
+      this.isSplitting = true;
+      clearInterval(this.timer);
+
+      this.alignSplitLine();
+      this.renderSweep(100);
+
+      setTimeout(() => {
+        DOM.preloader?.classList.add('curtain-split');
+        setTimeout(() => {
+          DOM.preloader?.classList.add('hidden');
+        }, 1050);
+      }, 600);
     },
 
     update() {
-      if (this.progress < 85) {
-        this.progress += Math.random() * 4 + 2;
-      } else if (this.progress < 95) {
-        this.progress += Math.random() * 1.5 + 0.5;
+      if (this.progress < 82) {
+        this.progress += Math.random() * 3.8 + 1.6;
+      } else if (this.progress < 94) {
+        this.progress += Math.random() * 1.4 + 0.4;
       } else if (this.completed && this.progress < 100) {
-        this.progress += (100 - this.progress) * 0.3;
+        this.progress += (100 - this.progress) * 0.26;
       }
 
       this.progress = Math.min(100, this.progress);
+      this.renderSweep(this.progress);
 
-      if (DOM.preloaderFill) DOM.preloaderFill.style.width = this.progress + '%';
-      if (DOM.preloaderCount) DOM.preloaderCount.textContent = Math.floor(this.progress);
-
-      if (this.progress >= 100 && this.completed) {
-        clearInterval(this.timer);
-        setTimeout(() => { if (DOM.preloader) DOM.preloader.classList.add('hidden'); }, 200);
-      }
-
-      if (this.completed && this.progress >= 95 && this.progress < 100) {
-        this.progress = 100;
-        if (DOM.preloaderFill) DOM.preloaderFill.style.width = '100%';
-        if (DOM.preloaderCount) DOM.preloaderCount.textContent = '100';
-        clearInterval(this.timer);
-        setTimeout(() => { if (DOM.preloader) DOM.preloader.classList.add('hidden'); }, 200);
+      if (this.completed && this.progress >= 95) {
+        this.triggerSplitCurtain();
       }
     }
   };
@@ -143,8 +211,8 @@
         DOM.beanIconDark, DOM.beanIconLight,
         DOM.navLogoDark, DOM.navLogoLight,
         DOM.heroLogoDark, DOM.heroLogoLight,
-        DOM.preloaderLogoDark, DOM.preloaderLogoLight,
         DOM.vbsLogoDark, DOM.vbsLogoLight,
+        DOM.footerLogoDark, DOM.footerLogoLight,
       ];
       els.forEach((el, i) => {
         if (el) el.style.display = (i % 2 === 0) === dark ? 'block' : 'none';
@@ -181,7 +249,7 @@
     },
 
     addHovers() {
-      const targets = 'a, button, .bean-toggle, .hamburger, .vbs-pill, .exp-tab, .menu-tab, .showcase-box, .people-card, .journal-card, .role-item';
+      const targets = 'a, button, .bean-toggle, .hamburger, .vbs-image-stage, .exp-tab, .menu-tab, .showcase-box, .people-card, .journal-card, .role-ribbon-card, .store-filter-btn, .btn-store, .location-map-card a, #footer-back-to-top';
       document.querySelectorAll(targets).forEach(el => {
         el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
         el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
@@ -347,36 +415,247 @@
   };
 
   // =============================================================
-  // VBS
+  // VBS — OFFICIAL LOGO CONSTRUCTION
   // =============================================================
   const VBS = {
+    currentStep: 0,
+
     init() {
-      const pills = document.querySelectorAll('.vbs-pill');
-      const svg = document.getElementById('cafeinMark');
-      pills.forEach(p => {
-        p.addEventListener('click', () => {
-          const target = p.dataset.target;
-          pills.forEach(pp => pp.classList.remove('active'));
-          p.classList.add('active');
-          if (svg) {
-            svg.setAttribute('data-focus', target);
-            setTimeout(() => { if (svg.dataset.focus === target) svg.removeAttribute('data-focus'); }, 1800);
+      const pills = Array.from(document.querySelectorAll('.vbs-pill'));
+      const connectors = Array.from(document.querySelectorAll('.vbs-pill-connector'));
+      const philItems = Array.from(document.querySelectorAll('.vbs-phil-item'));
+      const imageStage = document.getElementById('vbsImageStage');
+      const hint = document.getElementById('vbsMarkHint');
+      if (!imageStage || !pills.length) return;
+
+      const stepHints = {
+        0: 'step 01 · click "01. the sun" below to construct the mark',
+        1: 'the sun awakened · next, click "02. the moon"',
+        2: 'crescent & horizon formed · complete the mark with "03. the eye"',
+        3: 'cafein mark complete · the eye follows its own quiet rhythm'
+      };
+      let buildTimer = null;
+      let hintTimer = null;
+
+      const goToStep = (targetStep) => {
+        this.currentStep = Math.max(0, Math.min(3, targetStep));
+        imageStage.classList.toggle('step-1', this.currentStep >= 1);
+        imageStage.classList.toggle('step-2', this.currentStep >= 2);
+        imageStage.classList.toggle('step-3', this.currentStep >= 3);
+        pills.forEach((pill) => {
+          const stepNum = Number.parseInt(pill.dataset.step, 10);
+          pill.classList.remove('is-completed', 'is-next', 'is-locked');
+          pill.setAttribute('aria-pressed', String(stepNum === this.currentStep));
+          if (stepNum <= this.currentStep) {
+            pill.classList.add('is-completed');
+          } else if (stepNum === this.currentStep + 1) {
+            pill.classList.add('is-next');
+          } else {
+            pill.classList.add('is-locked');
+          }
+        });
+
+        connectors.forEach((connector) => {
+          const connectorNum = Number.parseInt(connector.dataset.conn, 10);
+          connector.classList.toggle('is-lit', this.currentStep >= connectorNum);
+        });
+
+        philItems.forEach((item) => {
+          const stepNum = Number.parseInt(item.dataset.philStep, 10);
+          item.classList.toggle('is-revealed', this.currentStep >= stepNum);
+        });
+
+        if (hint) {
+          if (hintTimer !== null) clearTimeout(hintTimer);
+          hint.style.opacity = '0';
+          hintTimer = setTimeout(() => {
+            hint.textContent = stepHints[this.currentStep];
+            hint.style.opacity = '0.75';
+            hintTimer = null;
+          }, 220);
+        }
+      };
+
+      const stopBuildTimer = () => {
+        if (buildTimer !== null) {
+          clearInterval(buildTimer);
+          buildTimer = null;
+        }
+      };
+
+      const buildToStep = (targetStep) => {
+        stopBuildTimer();
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (targetStep > this.currentStep + 1 && !reducedMotion) {
+          let stepRunner = this.currentStep + 1;
+          goToStep(stepRunner);
+          buildTimer = setInterval(() => {
+            stepRunner++;
+            goToStep(stepRunner);
+            if (stepRunner >= targetStep) stopBuildTimer();
+          }, 950);
+        } else {
+          goToStep(targetStep);
+        }
+      };
+
+      const advance = () => {
+        stopBuildTimer();
+        buildToStep(this.currentStep < 3 ? this.currentStep + 1 : 0);
+      };
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const stepNum = Number.parseInt(pill.dataset.step, 10);
+          if (Number.isInteger(stepNum) && stepNum >= 1 && stepNum <= 3) {
+            buildToStep(stepNum);
           }
         });
       });
 
-      const hint = document.getElementById('vbsMarkHint');
-      const wrap = document.querySelector('.vbs-svg-wrapper');
-      if (hint && wrap) {
-        wrap.addEventListener('mouseenter', () => hint.style.opacity = '0');
-        wrap.addEventListener('mouseleave', () => hint.style.opacity = '0.5');
-      }
+      imageStage.addEventListener('click', advance);
+      imageStage.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          advance();
+        }
+      });
+      goToStep(0);
     }
   };
 
   // =============================================================
   // EXPERIENCE
   // =============================================================
+  function ubahNuansaVisual(waktu) {
+    const visualStage = document.getElementById('rhythmVisual');
+    if (visualStage) {
+      visualStage.setAttribute('data-time', waktu);
+    }
+    if (typeof window.setCafeinRhythm === 'function') {
+      window.setCafeinRhythm(waktu);
+    }
+  }
+
+  const CosmicVisual = {
+    init() {
+      const stage = document.getElementById('cosmicStage');
+      const svg = document.getElementById('cosmicSvg');
+      const spotlight = document.getElementById('cursorSpotlight');
+      const sunBody = document.getElementById('sunBody');
+      const moonBody = document.getElementById('moonBody');
+      const pupilGroup = document.getElementById('eyePupilGroup');
+
+      const centerX = 400;
+      const centerY = 260;
+      const orbitRadius = 185;
+      const rhythmAngles = {
+        pagi: 210,
+        siang: 270,
+        sore: 330,
+        malam: 90
+      };
+
+      const setOrbitAngle = (degrees) => {
+        if (!sunBody || !moonBody) return;
+
+        const radians = (degrees * Math.PI) / 180;
+        const sunX = centerX + orbitRadius * Math.cos(radians);
+        const sunY = centerY + orbitRadius * Math.sin(radians);
+        const moonRadians = ((degrees + 180) * Math.PI) / 180;
+        const moonX = centerX + orbitRadius * Math.cos(moonRadians);
+        const moonY = centerY + orbitRadius * Math.sin(moonRadians);
+        const isNight = sunY > centerY + 30;
+
+        sunBody.style.transform = `translate(${sunX}px, ${sunY}px)`;
+        moonBody.style.transform = `translate(${moonX}px, ${moonY}px)`;
+        sunBody.style.opacity = isNight ? '0.25' : '1';
+        moonBody.style.opacity = isNight ? '1' : '0.45';
+      };
+
+      const setRhythm = (rhythmKey) => {
+        if (!stage) return;
+        stage.setAttribute('data-rhythm', rhythmKey);
+        if (rhythmAngles[rhythmKey] !== undefined) {
+          setOrbitAngle(rhythmAngles[rhythmKey]);
+        }
+      };
+
+      window.setCafeinRhythm = setRhythm;
+      if (!stage || !svg || !spotlight || !sunBody || !moonBody || !pupilGroup) return;
+
+      setRhythm(stage.dataset.rhythm || 'pagi');
+
+      let activePointerId = null;
+
+      stage.addEventListener('pointermove', (event) => {
+        const stageRect = stage.getBoundingClientRect();
+        if (!stageRect.width || !stageRect.height) return;
+
+        const mouseX = event.clientX - stageRect.left;
+        const mouseY = event.clientY - stageRect.top;
+        spotlight.style.left = `${mouseX}px`;
+        spotlight.style.top = `${mouseY}px`;
+
+        const normalizedX = (mouseX / stageRect.width - 0.5) * 2;
+        const normalizedY = (mouseY / stageRect.height - 0.5) * 2;
+        pupilGroup.setAttribute('transform', `translate(${normalizedX * 14}, ${normalizedY * 10})`);
+
+        if (activePointerId !== event.pointerId) return;
+
+        const svgRect = svg.getBoundingClientRect();
+        if (!svgRect.width || !svgRect.height) return;
+        const svgX = ((event.clientX - svgRect.left) / svgRect.width) * 800;
+        const svgY = ((event.clientY - svgRect.top) / svgRect.height) * 520;
+        const angleDegrees = (Math.atan2(svgY - centerY, svgX - centerX) * 180) / Math.PI;
+        setOrbitAngle(angleDegrees);
+
+        const normalizedAngle = (angleDegrees + 360) % 360;
+        if (normalizedAngle >= 180 && normalizedAngle < 245) {
+          stage.setAttribute('data-rhythm', 'pagi');
+        } else if (normalizedAngle >= 245 && normalizedAngle < 300) {
+          stage.setAttribute('data-rhythm', 'siang');
+        } else if (normalizedAngle >= 300 || normalizedAngle < 20) {
+          stage.setAttribute('data-rhythm', 'sore');
+        } else {
+          stage.setAttribute('data-rhythm', 'malam');
+        }
+      });
+
+      sunBody.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'touch' || event.button !== 0 || !event.isPrimary) return;
+        event.preventDefault();
+        activePointerId = event.pointerId;
+        stage.classList.add('is-dragging');
+        sunBody.classList.add('is-dragging');
+        moonBody.classList.add('is-dragging');
+        sunBody.style.cursor = 'grabbing';
+        stage.setPointerCapture(event.pointerId);
+      });
+
+      const endDrag = (event) => {
+        if (activePointerId !== event.pointerId) return;
+        activePointerId = null;
+        stage.classList.remove('is-dragging');
+        sunBody.classList.remove('is-dragging');
+        moonBody.classList.remove('is-dragging');
+        sunBody.style.cursor = 'grab';
+        if (stage.hasPointerCapture(event.pointerId)) {
+          stage.releasePointerCapture(event.pointerId);
+        }
+      };
+
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('lostpointercapture', endDrag);
+      stage.addEventListener('pointerleave', () => {
+        if (activePointerId === null) {
+          pupilGroup.removeAttribute('transform');
+        }
+      });
+    }
+  };
+
   const Experience = {
     init() {
       const tabs = document.querySelectorAll('.exp-tab');
@@ -389,6 +668,7 @@
 
     activate(tab) {
       const target = tab.dataset.target;
+      ubahNuansaVisual(target);
       document.querySelectorAll('.exp-tab').forEach(t => {
         t.classList.toggle('active', t === tab);
         t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
@@ -561,6 +841,121 @@
   };
 
   // =============================================================
+  // OPEN ROLES
+  // =============================================================
+  const RoleRibbon = {
+    highlightTimer: null,
+
+    init() {
+      const cards = $$('.role-ribbon-card');
+      const form = $('#joinForm');
+      const roleSelect = $('#joinRole');
+      const messageInput = $('#joinMessage');
+      if (!cards.length || !form || !roleSelect || !messageInput) return;
+
+      const updateMessage = () => {
+        const role = roleSelect.value;
+        messageInput.value = role
+          ? `Halo CAFEIN, saya tertarik untuk melamar posisi ${role}.`
+          : 'Halo CAFEIN, saya tertarik untuk bergabung dengan tim CAFEIN.';
+      };
+
+      const focusApplication = (role) => {
+        if (!Array.from(roleSelect.options).some(option => option.value === role)) return;
+
+        roleSelect.value = role;
+        updateMessage();
+        form.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'center'
+        });
+        roleSelect.focus({ preventScroll: true });
+        roleSelect.classList.add('is-highlighted');
+        clearTimeout(this.highlightTimer);
+        this.highlightTimer = setTimeout(() => {
+          roleSelect.classList.remove('is-highlighted');
+        }, 1800);
+      };
+
+      cards.forEach(card => {
+        card.addEventListener('click', () => focusApplication(card.dataset.role));
+      });
+
+      roleSelect.addEventListener('change', updateMessage);
+      form.addEventListener('submit', updateMessage);
+    }
+  };
+
+  // =============================================================
+  // STORE FILTER
+  // =============================================================
+  const StoreFilter = {
+    init() {
+      const buttons = $$('.store-filter-btn');
+      const cards = $$('.store-card');
+      if (!buttons.length || !cards.length) return;
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+
+          buttons.forEach(item => {
+            const isActive = item === button;
+            item.classList.toggle('is-active', isActive);
+            item.setAttribute('aria-pressed', String(isActive));
+          });
+
+          cards.forEach(card => {
+            const isVisible = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('is-hidden', !isVisible);
+            card.setAttribute('aria-hidden', String(!isVisible));
+          });
+        });
+      });
+    }
+  };
+
+  // =============================================================
+  // LIVE SPACE STATUS
+  // =============================================================
+  const SpaceStatus = {
+    element: null,
+    timer: null,
+
+    init() {
+      this.element = $('#liveSpaceStatus');
+      if (!this.element) return;
+
+      this.update();
+      this.timer = setInterval(() => this.update(), 60000);
+      window.addEventListener('focus', () => this.update());
+    },
+
+    update() {
+      if (!this.element) return;
+
+      const hour = new Date().getHours();
+      const isOpen = hour >= 9 && hour < 22;
+      let text = 'Resting · Opens daily at 09.00';
+
+      if (hour >= 9 && hour < 12) {
+        text = 'Open Now · Pagi (Morning Rhythm)';
+      } else if (hour >= 12 && hour < 15) {
+        text = 'Open Now · Siang (Midday Rhythm)';
+      } else if (hour >= 15 && hour < 18) {
+        text = 'Open Now · Sore (Afternoon Rhythm)';
+      } else if (hour >= 18 && hour < 22) {
+        text = 'Open Now · Malam (Night Rhythm)';
+      }
+
+      this.element.classList.toggle('is-open', isOpen);
+      this.element.classList.toggle('is-closed', !isOpen);
+      const label = $('.location-status-text', this.element);
+      if (label) label.textContent = text;
+    }
+  };
+
+  // =============================================================
   // INIT
   // =============================================================
   function init() {
@@ -580,6 +975,9 @@
     FirefoxFallback.init();
     People.init();
     Journal.init();
+    RoleRibbon.init();
+    StoreFilter.init();
+    SpaceStatus.init();
     console.log('☕ CAFEIN — Ready');
   }
 
