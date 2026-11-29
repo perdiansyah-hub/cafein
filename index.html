@@ -17,6 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="CAFEIN — more than just coffee.">
 
+  <link rel="preload" as="video" href="images/vids.mp4" type="video/mp4" fetchpriority="high">
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +37,9 @@
     </div>
     <div class="curtain-half curtain-bottom" id="curtainBottom">
       <div class="curtain-fragment" id="curtainBottomFragment" aria-hidden="true"></div>
+    </div>
+    <div class="void-dust" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
     <div class="horizon-razor-line" id="horizonRazorLine" aria-hidden="true"></div>
 
@@ -58,6 +63,9 @@
           <span class="preloader-count" id="preloaderCount">0</span>
           <span class="chiaroscuro-sep">/</span>
           <span class="chiaroscuro-total">100</span>
+        </div>
+        <div class="preloader-progress-track" id="preloaderProgressTrack" aria-hidden="true">
+          <span class="preloader-progress-fill"></span>
         </div>
         <div class="preloader-tagline">More than just coffee.</div>
       </div>
@@ -130,7 +138,7 @@
   <!-- ========================================================== -->
   <section id="hero">
     <div class="hero-video-container">
-      <video muted loop playsinline preload="none" class="hero-video" id="heroVideo" poster="images/hero-poster.jpg">
+      <video muted loop playsinline preload="auto" class="hero-video" id="heroVideo" poster="images/hero-poster.jpg">
       <source src="images/vids.mp4" type="video/mp4">
       </video>
     </div>

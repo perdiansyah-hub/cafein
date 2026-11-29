@@ -21,6 +21,7 @@
   --glow-strong: rgba(201, 184, 154, 0.14);
   --slash-core: #050504;
   --slash-rim: rgba(255, 255, 255, 0.78);
+  --pupil-ring: rgba(201, 184, 154, 0.35);
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'DM Sans', system-ui, sans-serif;
   --transition: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -42,6 +43,7 @@
   --glow-strong: rgba(90, 78, 60, 0.08);
   --slash-core: #050504;
   --slash-rim: rgba(90, 78, 60, 0.8);
+  --pupil-ring: rgba(90, 78, 60, 0.35);
 }
 
 /* ─── RESET & BASE ───────────────────────────────────────────── */
@@ -204,6 +206,84 @@ body::before {
   z-index: 1;
 }
 
+.void-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.void-dust span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent-warm);
+  box-shadow: 0 0 8px 2px var(--glow-strong);
+  opacity: 0.15;
+  animation: void-drift 12s ease-in-out infinite alternate;
+}
+
+.void-dust span:nth-child(1) {
+  left: 16%;
+  top: 24%;
+  --drift-x: 12px;
+  --drift-y: -18px;
+  animation-duration: 13s;
+}
+
+.void-dust span:nth-child(2) {
+  left: 78%;
+  top: 19%;
+  --drift-x: -16px;
+  --drift-y: 14px;
+  animation-duration: 15s;
+}
+
+.void-dust span:nth-child(3) {
+  left: 29%;
+  top: 72%;
+  --drift-x: 18px;
+  --drift-y: -12px;
+  animation-duration: 14s;
+}
+
+.void-dust span:nth-child(4) {
+  left: 84%;
+  top: 69%;
+  --drift-x: -12px;
+  --drift-y: -16px;
+  animation-duration: 17s;
+}
+
+.void-dust span:nth-child(5) {
+  left: 52%;
+  top: 14%;
+  --drift-x: 9px;
+  --drift-y: 18px;
+  animation-duration: 16s;
+}
+
+.void-dust span:nth-child(6) {
+  left: 11%;
+  top: 56%;
+  --drift-x: 15px;
+  --drift-y: 10px;
+  animation-duration: 18s;
+}
+
+@keyframes void-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.12;
+  }
+  to {
+    transform: translate3d(var(--drift-x), var(--drift-y), 0) scale(1.15);
+    opacity: 0.18;
+  }
+}
+
 #preloader.severed .curtain-fragment {
   display: block;
 }
@@ -344,9 +424,9 @@ body::before {
 
 .pavicon-frame-image {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
   object-fit: contain;
 }
 
@@ -369,7 +449,17 @@ body::before {
 .pavicon-frame-lit {
   opacity: 1;
   --sweep: 0%;
-  clip-path: polygon(0 0, var(--sweep) 0, var(--sweep) 100%, 0 100%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--sweep) - 6%), transparent calc(var(--sweep) + 4%));
+  mask-image: linear-gradient(90deg, #000 calc(var(--sweep) - 6%), transparent calc(var(--sweep) + 4%));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.pavicon-frame-lit.is-complete {
+  -webkit-mask-image: linear-gradient(90deg, #000, #000);
+  mask-image: linear-gradient(90deg, #000, #000);
 }
 
 .pavicon-pupil-socket {
@@ -386,6 +476,7 @@ body::before {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.32), inset 0 0 4px var(--glow-strong);
 }
 
 .pavicon-pupil {
@@ -394,6 +485,7 @@ body::before {
   height: 24px;
   border-radius: 50%;
   background-color: var(--text);
+  border: 1px solid var(--pupil-ring);
   opacity: 0.82;
   transform: translate(0, 0) scale(0.92);
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
@@ -411,6 +503,10 @@ body::before {
   .pavicon-pupil {
     transition-duration: 0.01ms;
   }
+
+  .void-dust span {
+    animation: none;
+  }
 }
 
 .chiaroscuro-footer-info {
@@ -421,7 +517,12 @@ body::before {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  transition: opacity 0.25s ease;
+}
+
+#preloader.severed .chiaroscuro-footer-info {
+  opacity: 0;
 }
 
 .chiaroscuro-meta {
@@ -430,6 +531,24 @@ body::before {
   gap: 6px;
   font-family: var(--serif);
   font-style: italic;
+}
+
+.preloader-progress-track {
+  width: min(110px, 24vw);
+  height: 1px;
+  --sweep: 0%;
+  overflow: hidden;
+  background: var(--border);
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+
+.preloader-progress-fill {
+  display: block;
+  width: var(--sweep);
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+  box-shadow: 0 0 5px var(--glow-strong);
 }
 
 .preloader-count {

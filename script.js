@@ -64,9 +64,16 @@
     gazeTimer: null,
     completed: false,
     isSplitting: false,
+    startedAt: null,
+    minimumDuration: 2700,
+    fallbackTimer: null,
+    videoReady: false,
+    fontsReady: false,
+    domReady: false,
     stage: null,
     frameLit: null,
     pupil: null,
+    progressTrack: null,
     wholeCenter: null,
     lastFrameAt: null,
     razorLine: null,
@@ -77,9 +84,13 @@
 
     init() {
       if (!DOM.preloader) return;
+      this.startedAt = performance.now();
+      this.videoReady = !DOM.heroVideo || DOM.heroVideo.readyState >= 2;
+      this.fontsReady = !document.fonts;
       this.stage = $('#paviconStage');
       this.frameLit = $('#paviconFrameLit');
       this.pupil = $('#paviconPupil');
+      this.progressTrack = $('#preloaderProgressTrack');
       this.wholeCenter = $('.preloader-center-whole');
       this.razorLine = $('#horizonRazorLine');
       this.curtainTop = $('#curtainTop');
@@ -91,22 +102,27 @@
       window.addEventListener('resize', () => this.alignSplitLine());
       this.startGaze();
 
+      if (DOM.heroVideo && !this.videoReady) {
+        const markVideoReady = () => { this.videoReady = true; };
+        DOM.heroVideo.addEventListener('loadeddata', markVideoReady, { once: true });
+        DOM.heroVideo.addEventListener('canplaythrough', markVideoReady, { once: true });
+        DOM.heroVideo.addEventListener('error', markVideoReady, { once: true });
+      }
+
       const domReady = document.readyState === 'loading'
         ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }))
         : Promise.resolve();
       domReady.then(() => {
-        const finish = () => { this.completed = true; };
-        const timeout = setTimeout(finish, 2200);
-        const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-        Promise.resolve(fontsReady).then(() => {
-          clearTimeout(timeout);
-          finish();
-        }, () => {
-          clearTimeout(timeout);
-          finish();
-        });
+        this.domReady = true;
+        if (document.fonts) {
+          Promise.resolve(document.fonts.ready).then(
+            () => { this.fontsReady = true; },
+            () => { this.fontsReady = true; }
+          );
+        }
       });
 
+      this.fallbackTimer = setTimeout(() => { this.completed = true; }, 4500);
       this.frameRequest = requestAnimationFrame(timestamp => this.update(timestamp));
     },
 
@@ -174,6 +190,10 @@
 
       if (this.frameLit) {
         this.frameLit.style.setProperty('--sweep', val.toFixed(1) + '%');
+        this.frameLit.classList.toggle('is-complete', val >= 100);
+      }
+      if (this.progressTrack) {
+        this.progressTrack.style.setProperty('--sweep', val.toFixed(1) + '%');
       }
 
       if (val >= 84) {
@@ -185,6 +205,7 @@
       if (this.isSplitting) return;
       this.isSplitting = true;
       clearTimeout(this.gazeTimer);
+      clearTimeout(this.fallbackTimer);
       cancelAnimationFrame(this.frameRequest);
       if (this.pupil) {
         this.pupil.style.transition = 'transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease';
@@ -194,6 +215,7 @@
       this.renderSweep(100);
 
       setTimeout(() => {
+        HeroVideo.playVideo();
         DOM.preloader?.classList.add('slash-active');
         setTimeout(() => {
           this.buildCurtainFragments();
@@ -212,12 +234,26 @@
     update(timestamp) {
       const elapsed = this.lastFrameAt === null ? 16 : Math.min(timestamp - this.lastFrameAt, 64);
       this.lastFrameAt = timestamp;
+      const elapsedSinceStart = performance.now() - this.startedAt;
+      if (DOM.heroVideo && DOM.heroVideo.readyState >= 2) this.videoReady = true;
+
+      if (
+        elapsedSinceStart >= this.minimumDuration &&
+        this.videoReady &&
+        this.fontsReady &&
+        this.domReady
+      ) {
+        this.completed = true;
+      }
 
       if (this.completed) {
-        this.progress += (100 - this.progress) * (1 - Math.exp(-elapsed / 110));
+        this.progress += (100 - this.progress) * (1 - Math.exp(-elapsed / 70));
         if (100 - this.progress < 0.05) this.progress = 100;
       } else {
-        this.progress += (94 - this.progress) * (1 - Math.exp(-elapsed / 1200));
+        this.progress = Math.max(
+          this.progress,
+          Math.min(97, elapsedSinceStart / this.minimumDuration * 97)
+        );
       }
 
       this.progress = Math.min(100, this.progress);
@@ -327,18 +363,15 @@
   const HeroVideo = {
     init() {
       if (!DOM.heroVideo) return;
-      
-      if (document.readyState === 'complete') {
-        this.playVideo();
-      } else {
-        window.addEventListener('load', () => this.playVideo());
-      }
+      DOM.heroVideo.preload = 'auto';
     },
     
     playVideo() {
-      setTimeout(() => {
-        DOM.heroVideo.play().catch(() => {});
-      }, 500);
+      if (!DOM.heroVideo || !DOM.heroVideo.paused) return;
+      const playback = DOM.heroVideo.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(error => console.warn('Hero video playback failed:', error));
+      }
     }
   };
 
