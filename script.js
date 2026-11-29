@@ -68,7 +68,6 @@
     minimumDuration: 2700,
     fallbackTimer: null,
     videoReady: false,
-    fontsReady: false,
     domReady: false,
     stage: null,
     frameLit: null,
@@ -85,8 +84,7 @@
     init() {
       if (!DOM.preloader) return;
       this.startedAt = performance.now();
-      this.videoReady = !DOM.heroVideo || DOM.heroVideo.readyState >= 2;
-      this.fontsReady = !document.fonts;
+      this.videoReady = !DOM.heroVideo || DOM.heroVideo.readyState >= 3;
       this.stage = $('#paviconStage');
       this.frameLit = $('#paviconFrameLit');
       this.pupil = $('#paviconPupil');
@@ -104,25 +102,15 @@
 
       if (DOM.heroVideo && !this.videoReady) {
         const markVideoReady = () => { this.videoReady = true; };
-        DOM.heroVideo.addEventListener('loadeddata', markVideoReady, { once: true });
         DOM.heroVideo.addEventListener('canplaythrough', markVideoReady, { once: true });
-        DOM.heroVideo.addEventListener('error', markVideoReady, { once: true });
       }
 
       const domReady = document.readyState === 'loading'
         ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }))
         : Promise.resolve();
-      domReady.then(() => {
-        this.domReady = true;
-        if (document.fonts) {
-          Promise.resolve(document.fonts.ready).then(
-            () => { this.fontsReady = true; },
-            () => { this.fontsReady = true; }
-          );
-        }
-      });
+      domReady.then(() => { this.domReady = true; });
 
-      this.fallbackTimer = setTimeout(() => { this.completed = true; }, 4500);
+      this.fallbackTimer = setTimeout(() => { this.completed = true; }, 12000);
       this.frameRequest = requestAnimationFrame(timestamp => this.update(timestamp));
     },
 
@@ -173,14 +161,17 @@
       const radius = Math.sqrt(Math.random()) * 4.5;
       const x = Math.cos(angle) * radius;
       const y = Math.sin(angle) * radius;
-      const duration = 120 + Math.random() * 100;
+      const escalating = this.progress > 70;
+      const duration = escalating ? 100 + Math.random() * 60 : 160 + Math.random() * 80;
+      const focusScale = escalating ? 0.82 : 0.88;
+      const microPause = escalating ? 140 + Math.random() * 240 : 350 + Math.random() * 400;
       this.pupil.style.transition = `transform ${duration.toFixed(0)}ms cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease`;
       this.pupil.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(0.95)`;
 
       this.gazeTimer = setTimeout(() => {
         this.pupil.style.transition = 'transform 120ms cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease';
-        this.pupil.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(0.85)`;
-        this.gazeTimer = setTimeout(() => this.moveGaze(), 180 + Math.random() * 470);
+        this.pupil.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${focusScale})`;
+        this.gazeTimer = setTimeout(() => this.moveGaze(), microPause);
       }, duration);
     },
 
@@ -235,12 +226,11 @@
       const elapsed = this.lastFrameAt === null ? 16 : Math.min(timestamp - this.lastFrameAt, 64);
       this.lastFrameAt = timestamp;
       const elapsedSinceStart = performance.now() - this.startedAt;
-      if (DOM.heroVideo && DOM.heroVideo.readyState >= 2) this.videoReady = true;
+      if (DOM.heroVideo && DOM.heroVideo.readyState >= 3) this.videoReady = true;
 
       if (
         elapsedSinceStart >= this.minimumDuration &&
         this.videoReady &&
-        this.fontsReady &&
         this.domReady
       ) {
         this.completed = true;
@@ -250,10 +240,10 @@
         this.progress += (100 - this.progress) * (1 - Math.exp(-elapsed / 70));
         if (100 - this.progress < 0.05) this.progress = 100;
       } else {
-        this.progress = Math.max(
-          this.progress,
-          Math.min(97, elapsedSinceStart / this.minimumDuration * 97)
-        );
+        const targetProgress = elapsedSinceStart < this.minimumDuration
+          ? elapsedSinceStart / this.minimumDuration * 97
+          : 97 + Math.min(2, (elapsedSinceStart - this.minimumDuration) / 9300 * 2);
+        this.progress = Math.max(this.progress, targetProgress);
       }
 
       this.progress = Math.min(100, this.progress);
